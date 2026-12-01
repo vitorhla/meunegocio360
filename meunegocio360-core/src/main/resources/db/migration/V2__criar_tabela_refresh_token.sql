@@ -2,7 +2,7 @@ CREATE TABLE refresh_token (
     id              UUID            NOT NULL,
     usuario_id      UUID            NOT NULL,
     familia_id      UUID            NOT NULL,
-    token_hash      CHAR(64)        NOT NULL,
+    token_hash      VARCHAR(64)     NOT NULL,
     expira_em       TIMESTAMP(6)    NOT NULL,
     revogado_em     TIMESTAMP(6)    NULL,
     criado_em       TIMESTAMP(6)    NOT NULL,
