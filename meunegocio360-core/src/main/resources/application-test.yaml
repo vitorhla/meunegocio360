@@ -1,9 +1,9 @@
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/meunegocio360_core?serverTimezone=UTC
+    url: jdbc:postgresql://localhost:5432/meunegocio360_core
     username: test
     password: test
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    driver-class-name: org.postgresql.Driver
 
   flyway:
     enabled: false

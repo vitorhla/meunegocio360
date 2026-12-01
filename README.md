@@ -60,9 +60,9 @@ Decisões novas e relevantes DEVEM ser registradas como ADR em `docs/adr/` (ver 
 | Camada | Tecnologia |
 | --- | --- |
 | Backend (cada serviço) | Java 17+, Spring Boot 4.x (Spring MVC), Spring Security, Spring Data JPA, springdoc-openapi, Maven Wrapper |
-| Banco de dados | MySQL 8.x, um banco por serviço |
+| Banco de dados | PostgreSQL 16, um banco por serviço |
 | Frontend | React 19, Vite, JavaScript, Bootstrap 5 |
-| Ambiente local | Docker Compose (MySQL) |
+| Ambiente local | Docker Compose (PostgreSQL) |
 | Implantação | Netlify (frontend) e Render (backend, via Docker) |
 | IDE | Visual Studio Code, com extensões de linguagem e de assistente de IA |
 
@@ -78,7 +78,7 @@ meunegocio360/
 ├── meunegocio360-suprimentos/    # (futuro) microsserviço Suprimentos
 ├── meunegocio360-js/             # frontend único (React + Vite)
 │   └── .env.example              # variáveis públicas do frontend (VITE_*)
-├── compose.yaml                  # infraestrutura local (MySQL do Núcleo)
+├── compose.yaml                  # infraestrutura local (PostgreSQL do Núcleo)
 ├── .env.example                  # variáveis de ambiente do backend e do compose
 ├── .gitignore                    # ignora .env e arquivos locais
 ├── AGENTS.md                     # instruções de contexto para assistentes de IA
@@ -136,7 +136,7 @@ JDK 17 ou superior, Node.js (versão LTS) com npm, Docker com Docker Compose, Gi
 cp .env.example .env
 cp meunegocio360-js/.env.example meunegocio360-js/.env.local
 
-# 2. Banco de dados do Núcleo (MySQL em contêiner)
+# 2. Banco de dados do Núcleo (PostgreSQL em contêiner)
 docker compose up -d
 
 # 3. Backend (na pasta do serviço; no Windows use mvnw.cmd)
@@ -155,7 +155,7 @@ A descrição de cada variável está comentada em [`.env.example`](./.env.examp
 
 | Onde | Comando | Para quê |
 | --- | --- | --- |
-| Raiz | `docker compose up -d` / `docker compose down` | Sobe / para o MySQL (mantém os dados). |
+| Raiz | `docker compose up -d` / `docker compose down` | Sobe / para o PostgreSQL (mantém os dados). |
 | Raiz | `docker compose down -v` | Para e **apaga** os dados locais do banco. |
 | `meunegocio360-core` | `./mvnw verify` | Compila e executa as verificações do backend. |
 | `meunegocio360-core` | `./mvnw spotless:apply` | Formata o código (disponível a partir de [RF-BE-001](./docs/requisitos-be.md#rf-be-001--autenticação-de-usuário-login)). |
@@ -234,7 +234,7 @@ git switch -c feat/rf-be-001-login
 ## 7. Implantação
 
 ```
-Navegador ──► Netlify (SPA estática + repasse de /api/*) ──► Render (backend em Docker) ──► MySQL
+Navegador ──► Netlify (SPA estática + repasse de /api/*) ──► Render (backend em Docker) ──► PostgreSQL
 ```
 
 Os requisitos de implantação estão em [RNF-100 a RNF-105](./docs/requisitos-gerais.md#311-implantação). Para o ambiente próprio do seu fork, crie os serviços abaixo apontando para o **seu fork** e a branch do requisito.
@@ -271,7 +271,7 @@ No painel do Render, crie um **Web Service** com *Language* `Docker`, *Root Dire
 
 As variáveis do seed de desenvolvimento (`SEED_*`) NÃO são configuradas em produção.
 
-**Banco de dados.** O Render **não oferece MySQL gerenciado** (apenas PostgreSQL e Key Value). Há duas alternativas para manter o MySQL: (1) um *Private Service* com a imagem Docker do MySQL e disco persistente no `/var/lib/mysql`, seguindo o [guia do Render](https://render.com/docs/deploy-mysql); ou (2) um serviço de MySQL gerenciado de um provedor externo, informando a URL em `DB_URL`. Instâncias gratuitas do Render não possuem disco persistente nem recebem tráfego de rede privada, portanto a opção (1) exige instância paga.
+**Banco de dados.** O banco é PostgreSQL 16 gerenciado pelo próprio Render. Preencha as variáveis `DB_URL`, `DB_USER` e `DB_PASSWORD` com os dados fornecidos pelo Render (Internal Database URL).
 
 ### 7.2 Frontend no Netlify
 
