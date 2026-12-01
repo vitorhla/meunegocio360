@@ -19,8 +19,12 @@ spring:
 
   flyway:
     enabled: true
+    url: ${DB_URL}
+    user: ${DB_USER}
+    password: ${DB_PASSWORD}
     locations: classpath:db/migration
     baseline-on-migrate: true
+    driver-class-name: org.postgresql.Driver
 
 app:
   auth:
