@@ -1,0 +1,25 @@
+# =============================================================================
+# MeuNegocio360 Core — .dockerignore
+# =============================================================================
+# Exclui arquivos desnecessários do contexto de build para acelerar o Docker
+
+**/.git
+**/.gitignore
+**/.gitattributes
+**/.DS_Store
+**/Thumbs.db
+**/*.log
+**/node_modules
+**/target/
+**/.idea/
+**/.vscode/
+**/*.iml
+**/.apt_generated
+**/.classpath
+**/.factorypath
+**/.project
+**/.settings
+**/.springBeans
+**/.sts4-cache
+**/HELP.md
+.mvn/wrapper/maven-wrapper.jar
