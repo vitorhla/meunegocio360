@@ -202,3 +202,11 @@ $theme-colors: map.merge(
   background-color: $primary;
   color: $color-contrast-dark;
 }
+
+// 12. Selo de situação inativa (StatusBadge)
+// Laranja com texto escuro da marca (contraste ~6,9:1, AA)
+// ------------------------------------------------------------
+.badge-inativo {
+  color: $color-contrast-dark;
+  background-color: #fd7e14;
+}

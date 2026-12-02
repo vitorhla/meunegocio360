@@ -11,8 +11,10 @@ import { Badge } from 'react-bootstrap';
  * @param {boolean} props.ativo
  */
 export default function StatusBadge({ ativo }) {
+  // bg="" desativa o padrão 'primary' do Badge do react-bootstrap,
+  // que injetaria bg-primary e esconderia a cor do selo
   return (
-    <Badge className={ativo ? 'text-bg-success' : 'text-bg-secondary'}>
+    <Badge bg="" className={ativo ? 'text-bg-success' : 'badge-inativo'}>
       {ativo ? 'Ativo' : 'Inativo'}
     </Badge>
   );
