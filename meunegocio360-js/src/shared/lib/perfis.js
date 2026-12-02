@@ -8,3 +8,11 @@ export const Perfis = {
   OPERADOR_COMERCIAL: 'OPERADOR_COMERCIAL',
   OPERADOR_FINANCEIRO: 'OPERADOR_FINANCEIRO',
 };
+
+// Rótulos dos perfis exibidos ao usuário (RF-FE-006).
+// Constante única: nunca texto solto em componentes.
+export const ROTULOS_PERFIL = {
+  [Perfis.ADMIN]: 'Administrador',
+  [Perfis.OPERADOR_COMERCIAL]: 'Operador comercial',
+  [Perfis.OPERADOR_FINANCEIRO]: 'Operador financeiro',
+};

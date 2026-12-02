@@ -17,12 +17,22 @@ export default function RequireAuth() {
   const { status } = useAuth();
   const location = useLocation();
 
+  // Fora do AppLayout: wrapper min-vh-100 para o fill-main (100%)
+  // resolver e o indicador centralizar verticalmente.
   if (status === 'carregando') {
-    return <LoadingSpinner text="Verificando sessão…" />;
+    return (
+      <div className="min-vh-100 d-flex flex-column">
+        <LoadingSpinner text="Verificando sessão…" />
+      </div>
+    );
   }
 
   if (status === 'erro') {
-    return <LoadingSpinner text="Verificando sessão…" />;
+    return (
+      <div className="min-vh-100 d-flex flex-column">
+        <LoadingSpinner text="Verificando sessão…" />
+      </div>
+    );
   }
 
   if (status === 'anonimo') {

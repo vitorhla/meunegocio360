@@ -8,7 +8,7 @@ export default function AcessoNegadoPage() {
   usePageTitle('Acesso negado');
 
   return (
-    <div className="min-vh-100 d-flex flex-column align-items-center justify-content-center px-3 text-center">
+    <div className="fill-main d-flex flex-column align-items-center justify-content-center px-3 text-center">
       <h1 className="fs-2 mb-3">Acesso negado</h1>
       <p className="text-secondary mb-4">
         Seu perfil não tem permissão para acessar esta tela.
