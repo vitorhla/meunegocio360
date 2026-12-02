@@ -136,9 +136,12 @@ $theme-colors: map.merge(
   --bs-navbar-active-color: #1f1612;
 }
 
+// Item ativo: negrito + barra inferior de 3 px em Preto
+// (RF-FE-006; o estado não depende só de cor — RNF-060).
+// box-shadow inset para a barra não deslocar o layout.
 .navbar.bg-primary .nav-link.active {
-  text-decoration: underline;
   font-weight: 600;
+  box-shadow: inset 0 -3px 0 0 $color-contrast-dark;
 }
 
 // 9. Utilitário para truncar nome da empresa na navbar sem rolagem
@@ -201,4 +204,30 @@ $theme-colors: map.merge(
 .search-select-option-active {
   background-color: $primary;
   color: $color-contrast-dark;
+}
+
+// 12. Selo de situação inativa (StatusBadge)
+// Laranja com texto escuro da marca (contraste ~6,9:1, AA)
+// ------------------------------------------------------------
+.badge-inativo {
+  color: $color-contrast-dark;
+  background-color: #fd7e14;
+}
+
+// 13. Páginas de estado dentro do AppLayout (RF-FE-006)
+// Preenche a altura do main para o rodapé sticky ficar visível
+// sem esconder o conteúdo abaixo da dobra (min-height: 100% como
+// filho de bloco; flex-grow quando usado como flex item)
+// ------------------------------------------------------------
+.fill-main {
+  min-height: 100%;
+  flex: 1 1 auto;
+}
+
+// 14. Ícone de pesquisa apenas visual (RF-FE-006)
+// Decorativo: sem foco, sem aparência de botão
+// ------------------------------------------------------------
+.busca-visual {
+  color: $color-contrast-dark;
+  pointer-events: none;
 }

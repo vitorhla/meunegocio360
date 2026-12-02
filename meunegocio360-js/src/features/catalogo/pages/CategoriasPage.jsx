@@ -199,7 +199,9 @@ export default function CategoriasPage() {
               <tr>
                 <th scope="col">Nome</th>
                 <th scope="col">Situação</th>
-                <th scope="col">Ações</th>
+                <th scope="col" className="text-center">
+                  Ações
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -209,8 +211,8 @@ export default function CategoriasPage() {
                   <td>
                     <StatusBadge ativo={c.ativo} />
                   </td>
-                  <td>
-                    <div className="d-flex gap-1 flex-wrap">
+                  <td className="text-center">
+                    <div className="d-flex gap-1 flex-wrap justify-content-center">
                       <button
                         type="button"
                         className="btn btn-sm btn-outline-dark"

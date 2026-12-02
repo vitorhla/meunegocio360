@@ -120,16 +120,24 @@ function RotasCatalogo({ children }) {
 function AuthGate({ children }) {
   const { status, sessionError, retryRestore } = useAuth();
 
+  // Telas de sessão ficam fora do AppLayout: wrapper min-vh-100
+  // para o fill-main (100%) resolver e o conteúdo centralizar.
   if (status === 'carregando') {
-    return <LoadingSpinner text="Carregando…" />;
+    return (
+      <div className="min-vh-100 d-flex flex-column">
+        <LoadingSpinner text="Carregando…" />
+      </div>
+    );
   }
 
   if (status === 'erro') {
     return (
-      <ErrorScreen
-        message={sessionError || 'Não foi possível conectar ao servidor.'}
-        onRetry={retryRestore}
-      />
+      <div className="min-vh-100 d-flex flex-column">
+        <ErrorScreen
+          message={sessionError || 'Não foi possível conectar ao servidor.'}
+          onRetry={retryRestore}
+        />
+      </div>
     );
   }
 
@@ -141,7 +149,14 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <AuthGate>
-          <Suspense fallback={<LoadingSpinner text="Carregando…" />}>
+          {/* Fallback fora do layout: wrapper para o fill-main resolver */}
+          <Suspense
+            fallback={
+              <div className="min-vh-100 d-flex flex-column">
+                <LoadingSpinner text="Carregando…" />
+              </div>
+            }
+          >
             <Routes>
               {/* Login (público) */}
               <Route

@@ -201,7 +201,9 @@ export default function ClientesPage() {
                   <th scope="col">Telefone</th>
                   <th scope="col">E-mail</th>
                   <th scope="col">Situação</th>
-                  <th scope="col">Ações</th>
+                  <th scope="col" className="text-center">
+                    Ações
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -214,8 +216,8 @@ export default function ClientesPage() {
                     <td>
                       <StatusBadge ativo={c.ativo} />
                     </td>
-                    <td>
-                      <div className="d-flex gap-1 flex-wrap">
+                    <td className="text-center">
+                      <div className="d-flex gap-1 flex-wrap justify-content-center">
                         <Link
                           className="btn btn-sm btn-outline-dark"
                           to={`/clientes/${c.id}`}

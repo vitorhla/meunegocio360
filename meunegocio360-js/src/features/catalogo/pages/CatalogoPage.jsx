@@ -239,7 +239,9 @@ export default function CatalogoPage() {
                   <th scope="col">Unidade</th>
                   <th scope="col">Preço</th>
                   <th scope="col">Situação</th>
-                  <th scope="col">Ações</th>
+                  <th scope="col" className="text-center">
+                    Ações
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -256,8 +258,8 @@ export default function CatalogoPage() {
                     <td>
                       <StatusBadge ativo={item.ativo} />
                     </td>
-                    <td>
-                      <div className="d-flex gap-1 flex-wrap">
+                    <td className="text-center">
+                      <div className="d-flex gap-1 flex-wrap justify-content-center">
                         <Link
                           className="btn btn-sm btn-outline-dark"
                           to={`/catalogo/${item.id}`}
