@@ -37,6 +37,13 @@ app:
       nome: mn360_refresh
       secure: true
 
+  # Hub de inferência LLM (projeto-nexo) — API compatível com OpenAI.
+  # A key vem da variável de ambiente LLM_API_KEY (RNF-022): nunca em código.
+  llm:
+    base-url: ${LLM_BASE_URL:https://hub-gpus.usto.re/v1}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:deepseek-v4-flash}
+
 management:
   endpoints:
     enabled-by-default: false
